@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Processo Seletivo — Supervisor Administrativo Financeiro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', system-ui, sans-serif; background: #080f1a; min-height: 100vh; }
+
+    .page { min-height: 100vh; background: #080f1a; padding: 48px 20px 64px; position: relative; overflow: hidden; }
+
+    .circle { position: absolute; border-radius: 50%; pointer-events: none; }
+    .c1 { width: 520px; height: 520px; top: -180px; right: -160px; border: 1px solid rgba(55,138,221,0.07); }
+    .c2 { width: 320px; height: 320px; top: -80px; right: -60px; border: 1px solid rgba(55,138,221,0.11); }
+    .c3 { width: 140px; height: 140px; top: 20px; right: 80px; border: 1px solid rgba(55,138,221,0.16); background: rgba(55,138,221,0.03); }
+    .c4 { width: 600px; height: 600px; bottom: -260px; left: -200px; border: 1px solid rgba(55,138,221,0.06); }
+    .c5 { width: 360px; height: 360px; bottom: -120px; left: -80px; border: 1px solid rgba(55,138,221,0.09); }
+    .c6 { width: 180px; height: 180px; bottom: 40px; left: 60px; border: 1px solid rgba(55,138,221,0.13); background: rgba(55,138,221,0.02); }
+    .c7 { width: 80px; height: 80px; top: 42%; left: 55%; border: 1px solid rgba(55,138,221,0.11); }
+    .c8 { width: 40px; height: 40px; top: 30%; left: 8%; border: 1px solid rgba(55,138,221,0.14); background: rgba(55,138,221,0.04); }
+    .c9 { width: 220px; height: 220px; top: 55%; right: 3%; border: 1px solid rgba(55,138,221,0.07); }
+
+    .glow1 { position: absolute; top: -100px; right: -60px; width: 380px; height: 380px; background: radial-gradient(circle, rgba(37,99,235,0.14) 0%, transparent 65%); pointer-events: none; }
+    .glow2 { position: absolute; bottom: -80px; left: -80px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(14,58,110,0.28) 0%, transparent 65%); pointer-events: none; }
+
+    .card { background: #0d1829; border: 1px solid rgba(55,138,221,0.18); border-radius: 24px; box-shadow: 0 24px 64px rgba(0,0,0,0.6); max-width: 620px; margin: 0 auto; overflow: hidden; position: relative; z-index: 1; }
+
+    /* Header completo — só step 1 */
+    .card-header { background: linear-gradient(135deg, #0a1f3d 0%, #0e2f5c 60%, #122f58 100%); border-bottom: 1px solid rgba(55,138,221,0.15); padding: 36px 36px 28px; position: relative; overflow: hidden; }
+    .card-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(55,138,221,0.12) 0%, transparent 70%); border-radius: 50%; }
+    .card-header h1 { color: #deeffe; font-size: 22px; font-weight: 600; line-height: 1.35; margin-bottom: 10px; position: relative; z-index: 1; }
+    .card-header p  { color: #7aade0; font-size: 14px; line-height: 1.75; position: relative; z-index: 1; }
+
+    /* Header slim — steps 2–6 */
+    .card-header-slim { background: linear-gradient(135deg, #0a1f3d 0%, #0e2f5c 60%, #122f58 100%); border-bottom: 1px solid rgba(55,138,221,0.15); padding: 22px 36px 18px; position: relative; overflow: hidden; }
+    .card-header-slim::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(55,138,221,0.12) 0%, transparent 70%); border-radius: 50%; }
+    .card-header-slim h1 { color: #deeffe; font-size: 17px; font-weight: 600; line-height: 1.3; position: relative; z-index: 1; }
+
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(55,138,221,0.12); color: #a8d4f5; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 99px; border: 1px solid rgba(55,138,221,0.25); margin-bottom: 16px; }
+    .badge-slim { margin-bottom: 10px; }
+
+    .progress-wrap      { margin-top: 24px; background: rgba(255,255,255,0.06); border-radius: 99px; height: 3px; position: relative; z-index: 1; overflow: hidden; }
+    .progress-wrap-slim { margin-top: 14px; background: rgba(255,255,255,0.06); border-radius: 99px; height: 3px; position: relative; z-index: 1; overflow: hidden; }
+    .progress-fill  { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #378add, #85b7eb); transition: width 0.5s ease; box-shadow: 0 0 8px rgba(55,138,221,0.5); }
+    .progress-label { margin-top: 8px; font-size: 12px; color: #4a7aaa; position: relative; z-index: 1; }
+
+    .card-body { padding: 32px 36px; }
+    .step { display: none; }
+    .step.active { display: block; }
+
+    .step-label { font-size: 11px; font-weight: 600; color: #4a9de0; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .step-title { font-size: 17px; font-weight: 600; color: #c2dff5; margin-bottom: 20px; line-height: 1.4; }
+    .step-sub   { font-size: 13px; color: #5b8cb8; margin-bottom: 24px; line-height: 1.65; }
+
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 13px; font-weight: 500; color: #7aade0; margin-bottom: 7px; }
+
+    .txt-input { width: 100%; background: #0a1828; border: 1px solid rgba(55,138,221,0.3); border-radius: 12px; padding: 12px 15px; font-size: 14px; color: #a8d4f5; font-family: 'Nunito', system-ui, sans-serif; outline: none; transition: border-color 0.2s, box-shadow 0.2s; caret-color: #7aade0; }
+    .txt-input:focus { border-color: #378add; box-shadow: 0 0 0 3px rgba(55,138,221,0.1); background: #0c1e35; }
+    .txt-input::placeholder { color: #3a7ab5 !important; opacity: 1 !important; }
+    textarea.txt-input { resize: vertical; min-height: 150px; line-height: 1.65; }
+
+    /* Múltipla escolha */
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { display: flex; align-items: flex-start; gap: 12px; border: 1px solid rgba(55,138,221,0.18); border-radius: 14px; padding: 13px 16px; background: #0a1828; cursor: pointer; text-align: left; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; font-family: 'Nunito', system-ui, sans-serif; }
+    .opt-btn:hover { border-color: rgba(55,138,221,0.4); background: #0c1e35; }
+    .opt-btn.selected { border-color: #378add; background: #0c1e35; box-shadow: 0 0 0 3px rgba(55,138,221,0.1); }
+    .opt-letter { font-size: 11px; font-weight: 600; color: #7aade0; background: rgba(55,138,221,0.1); border: 1px solid rgba(55,138,221,0.22); border-radius: 7px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .opt-btn.selected .opt-letter { background: #378add; color: #fff; border-color: #378add; }
+    .opt-text { font-size: 13px; color: #5b8cb8; line-height: 1.55; }
+    .opt-btn.selected .opt-text { color: #b8d8f5; }
+
+    /* Distribuição de pontos P2 */
+    .dist-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+    .dist-item { display: flex; align-items: center; gap: 14px; background: #0a1828; border: 1px solid rgba(55,138,221,0.18); border-radius: 14px; padding: 12px 16px; transition: border-color 0.2s; }
+    .dist-item:focus-within { border-color: #378add; }
+    .dist-label { font-size: 13px; color: #7aade0; flex: 1; line-height: 1.4; }
+    .dist-counter { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .dist-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(55,138,221,0.3); background: #0d1829; color: #7aade0; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s; font-family: 'Nunito', system-ui, sans-serif; line-height: 1; }
+    .dist-btn:hover { background: #1a4d8f; border-color: #378add; color: #c2dff5; }
+    .dist-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .dist-val { font-size: 15px; font-weight: 600; color: #c2dff5; width: 20px; text-align: center; }
+    .dist-total-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: #4a7aaa; }
+    .dist-total-val { font-size: 15px; font-weight: 600; color: #c2dff5; }
+    .dist-total-val.over  { color: #e05a5a; }
+    .dist-total-val.exact { color: #5ae0a0; }
+
+    /* Botões */
+    .btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; }
+    .btn-back { border: 1px solid rgba(55,138,221,0.2); background: transparent; color: #4a7aaa; border-radius: 12px; padding: 11px 22px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'Nunito', system-ui, sans-serif; display: flex; align-items: center; gap: 6px; transition: border-color 0.2s, color 0.2s; }
+    .btn-back:hover { border-color: #378add; color: #7aade0; }
+    .btn-next { background: #1a4d8f; border: 1px solid rgba(55,138,221,0.4); color: #c2dff5; border-radius: 12px; padding: 12px 28px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Nunito', system-ui, sans-serif; box-shadow: 0 4px 20px rgba(10,30,70,0.5); display: flex; align-items: center; gap: 8px; margin-left: auto; transition: background 0.2s, box-shadow 0.2s, transform 0.15s; }
+    .btn-next:hover { background: #1f5ca8; box-shadow: 0 6px 24px rgba(10,30,70,0.6), 0 0 16px rgba(55,138,221,0.2); transform: translateY(-1px); }
+    .btn-next:active { transform: scale(0.98); }
+    .btn-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* Tela final */
+    .success-box { text-align: center; padding: 8px 0; }
+    .success-icon { width: 68px; height: 68px; background: rgba(55,138,221,0.1); border: 1px solid rgba(55,138,221,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 0 24px rgba(55,138,221,0.2); font-size: 28px; color: #7aade0; }
+    .success-box h2 { font-size: 20px; font-weight: 600; color: #c2dff5; margin-bottom: 10px; }
+    .success-box p  { font-size: 14px; color: #5b8cb8; line-height: 1.7; }
+    .audio-card { background: #0a1828; border: 1px solid rgba(55,138,221,0.18); border-radius: 16px; padding: 20px 22px; margin-top: 22px; text-align: left; }
+    .audio-title { font-size: 14px; font-weight: 600; color: #7aade0; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .audio-step  { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #5b8cb8; line-height: 1.55; margin-bottom: 8px; }
+    .audio-num   { background: rgba(55,138,221,0.1); border: 1px solid rgba(55,138,221,0.2); color: #7aade0; border-radius: 50%; width: 20px; height: 20px; flex-shrink: 0; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .wpp-line    { margin-top: 14px; font-size: 13px; color: #5b8cb8; line-height: 1.6; }
+    .wpp-line strong { color: #7aade0; }
+
+    .sending-msg { text-align: center; font-size: 13px; color: #4a7aaa; margin-top: 10px; min-height: 18px; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="glow1"></div><div class="glow2"></div>
+  <div class="circle c1"></div><div class="circle c2"></div><div class="circle c3"></div>
+  <div class="circle c4"></div><div class="circle c5"></div><div class="circle c6"></div>
+  <div class="circle c7"></div><div class="circle c8"></div><div class="circle c9"></div>
+
+  <div class="card">
+
+    <!-- HEADER COMPLETO (step 1) -->
+    <div id="header1">
+      <div class="card-header">
+        <div class="badge">&#128188; Processo seletivo</div>
+        <h1>Supervisor Administrativo Financeiro</h1>
+        <p>Olá, que bom ter você aqui. Reserve cerca de 10 minutos para responder algumas perguntas. Não há respostas certas ou erradas: queremos entender como você pensa e age no dia a dia.</p>
+        <div class="progress-wrap"><div class="progress-fill" id="pf1" style="width:20%"></div></div>
+        <div class="progress-label" id="pl1">Etapa 1 de 5</div>
+      </div>
+    </div>
+
+    <!-- HEADER SLIM (steps 2–5) -->
+    <div id="headerSlim" style="display:none">
+      <div class="card-header-slim">
+        <div class="badge badge-slim">&#128188; Processo seletivo</div>
+        <h1>Supervisor Administrativo Financeiro</h1>
+        <div class="progress-wrap-slim"><div class="progress-fill" id="pfSlim" style="width:40%"></div></div>
+        <div class="progress-label" id="plSlim">Etapa 2 de 5</div>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <!-- ── STEP 1: Identificação ── -->
+      <div class="step active" id="step1">
+        <div class="step-label">Identificação</div>
+        <div class="step-title">Antes de começar, nos diga quem você é</div>
+        <div class="step-sub">Seus dados são usados apenas para identificar sua candidatura.</div>
+        <div class="field">
+          <label>Nome completo</label>
+          <input class="txt-input" type="text" id="nome" placeholder="Digite seu nome completo">
+        </div>
+        <div class="field">
+          <label>E-mail</label>
+          <input class="txt-input" type="email" id="email" placeholder="seu@email.com">
+        </div>
+        <div class="btn-row">
+          <button class="btn-next" onclick="goTo(2)">Continuar &#8594;</button>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: Pergunta 1 — Estilo de liderança ── -->
+      <div class="step" id="step2">
+        <div class="step-label">Pergunta 1 de 3</div>
+        <div class="step-title">Como você costuma liderar sua equipe no dia a dia?</div>
+        <div class="options-list" id="opts1">
+          <button type="button" class="opt-btn" onclick="sel('opts1',this)" data-val="Diretivo">
+            <span class="opt-letter">A</span>
+            <span class="opt-text">Estabeleço metas claras, distribuo responsabilidades e acompanho de perto a execução — prefiro corrigir o rumo cedo do que remediar no final.</span>
+          </button>
+          <button type="button" class="opt-btn" onclick="sel('opts1',this)" data-val="Democrático">
+            <span class="opt-letter">B</span>
+            <span class="opt-text">Envolvo a equipe nas decisões, ouço diferentes perspectivas antes de agir e busco consenso — acredito que o time engajado entrega melhor.</span>
+          </button>
+          <button type="button" class="opt-btn" onclick="sel('opts1',this)" data-val="Diplomático">
+            <span class="opt-letter">C</span>
+            <span class="opt-text">Priorizo o clima e as relações antes de cobrar resultados — quando as pessoas se sentem bem, a produtividade vem naturalmente.</span>
+          </button>
+          <button type="button" class="opt-btn" onclick="sel('opts1',this)" data-val="Analítico">
+            <span class="opt-letter">D</span>
+            <span class="opt-text">Defino padrões altos, lidero pelo exemplo técnico e espero que a equipe acompanhe o ritmo — prefiro mostrar como se faz do que explicar.</span>
+          </button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-back" onclick="goTo(1)">&#8592; Voltar</button>
+          <button class="btn-next" onclick="goTo(3)">Próxima &#8594;</button>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: Pergunta 2 — Distribuição de pontos ── -->
+      <div class="step" id="step3">
+        <div class="step-label">Pergunta 2 de 3</div>
+        <div class="step-title">Você assume uma área com vários problemas simultâneos. Como você distribui sua energia na primeira semana?</div>
+        <div class="step-sub">Distribua 10 pontos entre as áreas abaixo. Mínimo 1 e máximo 4 por item.</div>
+        <div class="dist-list">
+          <div class="dist-item">
+            <span class="dist-label">Organizar processos e fluxos internos da área</span>
+            <div class="dist-counter">
+              <button class="dist-btn" onclick="adjustDist('processos',-1)">−</button>
+              <span class="dist-val" id="val-processos">1</span>
+              <button class="dist-btn" onclick="adjustDist('processos',+1)">+</button>
+            </div>
+          </div>
+          <div class="dist-item">
+            <span class="dist-label">Resolver pendências financeiras urgentes (pagamentos, cobranças)</span>
+            <div class="dist-counter">
+              <button class="dist-btn" onclick="adjustDist('financeiro',-1)">−</button>
+              <span class="dist-val" id="val-financeiro">1</span>
+              <button class="dist-btn" onclick="adjustDist('financeiro',+1)">+</button>
+            </div>
+          </div>
+          <div class="dist-item">
+            <span class="dist-label">Conversar com a equipe e entender o clima</span>
+            <div class="dist-counter">
+              <button class="dist-btn" onclick="adjustDist('equipe',-1)">−</button>
+              <span class="dist-val" id="val-equipe">1</span>
+              <button class="dist-btn" onclick="adjustDist('equipe',+1)">+</button>
+            </div>
+          </div>
+          <div class="dist-item">
+            <span class="dist-label">Apresentar um diagnóstico para a diretoria</span>
+            <div class="dist-counter">
+              <button class="dist-btn" onclick="adjustDist('diretoria',-1)">−</button>
+              <span class="dist-val" id="val-diretoria">1</span>
+              <button class="dist-btn" onclick="adjustDist('diretoria',+1)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="dist-total-row">
+          Total: <span class="dist-total-val" id="distTotal">4</span> / 10
+        </div>
+        <div class="btn-row">
+          <button class="btn-back" onclick="goTo(2)">&#8592; Voltar</button>
+          <button class="btn-next" id="btnP2Next" onclick="goTo(4)" disabled>Próxima &#8594;</button>
+        </div>
+      </div>
+
+      <!-- ── STEP 4: Pergunta 3 — Dissertativa unificada ── -->
+      <div class="step" id="step4">
+        <div class="step-label">Pergunta 3 de 3</div>
+        <div class="step-title">Conte sobre um momento em que você precisou reorganizar uma área ou processo em um ambiente difícil.</div>
+        <div class="step-sub">Pode ter sido de clima, pressão, desorganização ou conflito. O que você fez, qual foi o maior obstáculo e como resolveu?</div>
+        <div class="field">
+          <textarea class="txt-input" id="dissertativa" placeholder="Descreva a situação, sua ação e o resultado..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn-back" onclick="goTo(3)">&#8592; Voltar</button>
+          <button class="btn-next" id="btnEnviar" onclick="enviar()">Enviar respostas &#10148;</button>
+        </div>
+        <div class="sending-msg" id="sendingMsg"></div>
+      </div>
+
+      <!-- ── STEP 5: Tela final / áudio ── -->
+      <div class="step" id="step5">
+        <div class="success-box">
+          <div class="success-icon">&#127908;</div>
+          <h2>Última etapa</h2>
+          <p>Suas respostas foram registradas. Agora só falta uma coisa.</p>
+          <div class="audio-card">
+            <div class="audio-title">&#127908; Grave um áudio para nós</div>
+            <div class="audio-step" style="margin-bottom:14px;">
+              <span class="audio-num">?</span>
+              <span><strong style="color:#b8d8f5;">O que te diferencia para essa posição?</strong><br>Fique à vontade para compartilhar experiências, conquistas ou qualquer coisa que você queira que a gente saiba sobre você.</span>
+            </div>
+            <div class="wpp-line">
+              Grave um áudio de até <strong>2 minutos</strong> e envie pelo WhatsApp para <strong>(21) 96465-8917</strong>, com seu nome no início da mensagem.
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(55,138,221,0.1);">
+            <div style="width:36px;height:36px;background:rgba(55,138,221,0.1);border:1px solid rgba(55,138,221,0.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#7aade0;flex-shrink:0;">MN</div>
+            <div style="text-align:left;">
+              <div style="font-size:14px;font-weight:600;color:#c2dff5;">Mariana Nonato</div>
+              <div style="font-size:12px;color:#4a7aaa;">Psicóloga Organizacional</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /card-body -->
+  </div><!-- /card -->
+</div><!-- /page -->
+
+<script>function a0_0x50b9(_0x3eee25,_0x296a4f){_0x3eee25=_0x3eee25-0x103;const _0x324451=a0_0x3244();let _0x50b971=_0x324451[_0x3eee25];if(a0_0x50b9['abEBKf']===undefined){var _0x240bcb=function(_0xc6130d){const _0x3ef9f7='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0xee2f9a='',_0x2a98af='';for(let _0x5970ef=0x0,_0x4cfa26,_0x1438de,_0x15d38b=0x0;_0x1438de=_0xc6130d['charAt'](_0x15d38b++);~_0x1438de&&(_0x4cfa26=_0x5970ef%0x4?_0x4cfa26*0x40+_0x1438de:_0x1438de,_0x5970ef++%0x4)?_0xee2f9a+=String['fromCharCode'](0xff&_0x4cfa26>>(-0x2*_0x5970ef&0x6)):0x0){_0x1438de=_0x3ef9f7['indexOf'](_0x1438de);}for(let _0x4ef4ef=0x0,_0x2e099d=_0xee2f9a['length'];_0x4ef4ef<_0x2e099d;_0x4ef4ef++){_0x2a98af+='%'+('00'+_0xee2f9a['charCodeAt'](_0x4ef4ef)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x2a98af);};a0_0x50b9['yuSXdm']=_0x240bcb,a0_0x50b9['DoxALb']={},a0_0x50b9['abEBKf']=!![];}const _0x48bd6f=_0x324451[0x0],_0x327e3b=_0x3eee25+_0x48bd6f,_0x46c186=a0_0x50b9['DoxALb'][_0x327e3b];return!_0x46c186?(_0x50b971=a0_0x50b9['yuSXdm'](_0x50b971),a0_0x50b9['DoxALb'][_0x327e3b]=_0x50b971):_0x50b971=_0x46c186,_0x50b971;}function a0_0x3244(){const _0x4fbb63=['zMLUyw4','C3nVCW','tMv4Da','C3r5Bgu','y2vPCM8','mtbiAuzSD0e','ic5VChq','mZi3mJHPsuHzEwi','AgvHzgu','mtqWEgnkEfjf','zgLZCgW','yxbWBgK','zxf1Axa','CMLWDc4','rxf1Axa','yw8Gzw4','zw1HAwW','BfrV','zsbUB3y','DMLHCI4','D2LKDgG','luvLzJK','ywrK','uKXFqve','zgLZC2u','DCoTzg8','rgLYzxq','CLnSAw0','BgvK','yNrUudi','y2XHC3m','qNLjza','mJaWnhDLC1nQva','ng9xDZG','ndi3sw5Py2L0','tgLZDa','CgXtBgK','C2nYB2W','zgLZywi','zgLZDfq','CxvLCNK','Dgv4Dem','ChqTqLi','nZq4nZy0qKXRDeHm','zgf0yxm','ChjVy2u','Dc1IDg4','C2vSzwm','mte1wMLXqvfW','ywn0Axy','rxjYBYa','zM9Yrwe','l21Hy3i','msaUB3a','DMfSDwu','tfyXCeG','BM8Ty28','B250zw4','BI9QC28','mJuZntzMwxvwD3e','lxzHBa','nZK4mfDwsgD0Cq','y2f0Aw8','uZvmsf8','u2vSzwm','lNnLBgu','CMvKDwm','idqGzgu','B3jPyq','rMLUyw4','zw1LBNq','rxrHCge','CgztBgK','oI8VC2m','ze9RyJm','DwfZihi','BM9Tzq','quTMEwm','wKTSvLe','BM9Uzq','rw52Awe','ndy0ndjcuMzgDwu','Dg9mB2m','zw50CMK','ody0ndzJrurMsKm','C2vUzgK','CNrHDgK','z29Vz2W','zgLYzxq','ig92zxi','z2v0rwW','ndqYndrPtKX4sg0','DMfSlq','ywXLu3q','DgvK','q29Uy2W','yw1LBNq','Dg9YqwW','idmGzgu','yNPYmwe','zgLZDc0','CMLUzW','DhjPBq','CgWX','igv4ywm','BMrVihm','ue9tva','BMDnC2C','y3rLza','C3rYAw4','wJGVzxG','CMvTB3y','B3rHBa','C3rLCa'];a0_0x3244=function(){return _0x4fbb63;};return a0_0x3244();}const a0_0x257f77=a0_0x50b9;(function(_0x4afed1,_0x2bc183){const _0x9191b6=a0_0x50b9,_0x27d438=_0x4afed1();while(!![]){try{const _0x2d0c3f=parseInt(_0x9191b6(0x154))/0x1*(-parseInt(_0x9191b6(0x105))/0x2)+parseInt(_0x9191b6(0x12b))/0x3+-parseInt(_0x9191b6(0x13d))/0x4+-parseInt(_0x9191b6(0x130))/0x5*(parseInt(_0x9191b6(0x13b))/0x6)+-parseInt(_0x9191b6(0x122))/0x7*(parseInt(_0x9191b6(0x107))/0x8)+-parseInt(_0x9191b6(0x15b))/0x9*(-parseInt(_0x9191b6(0x109))/0xa)+parseInt(_0x9191b6(0x151))/0xb*(parseInt(_0x9191b6(0x120))/0xc);if(_0x2d0c3f===_0x2bc183)break;else _0x27d438['push'](_0x27d438['shift']());}catch(_0x4c2f99){_0x27d438['push'](_0x27d438['shift']());}}}(a0_0x3244,0x3b350));const SCRIPT_URL='https'+a0_0x257f77(0x149)+a0_0x257f77(0x10d)+a0_0x257f77(0x157)+'e.com'+a0_0x257f77(0x134)+'os/s/'+a0_0x257f77(0x14d)+a0_0x257f77(0x163)+'WM2tn'+a0_0x257f77(0x14a)+a0_0x257f77(0x115)+'BAcr_'+'YrbM8'+a0_0x257f77(0x14e)+'SqQxF'+'SY2qz'+a0_0x257f77(0x137)+'MHC4v'+a0_0x257f77(0x13f)+a0_0x257f77(0x121)+a0_0x257f77(0x16e)+'ec',pm={0x1:0x14,0x2:0x28,0x3:0x3c,0x4:0x50,0x5:0x64},lm={0x1:'Etapa'+'\x201\x20de'+'\x205',0x2:a0_0x257f77(0x147)+'\x202\x20de'+'\x205',0x3:a0_0x257f77(0x147)+a0_0x257f77(0x162)+'\x205',0x4:'Etapa'+a0_0x257f77(0x143)+'\x205',0x5:a0_0x257f77(0x15f)+a0_0x257f77(0x119)};function goTo(_0xee2f9a){const _0x117046=a0_0x257f77;for(let _0x2a98af=0x1;_0x2a98af<=0x5;_0x2a98af++)document[_0x117046(0x15a)+_0x117046(0x146)+'ById']('step'+_0x2a98af)[_0x117046(0x11e)+_0x117046(0x123)][_0x117046(0x16f)+'e'](_0x117046(0x131)+'e');document[_0x117046(0x15a)+_0x117046(0x146)+_0x117046(0x11f)](_0x117046(0x171)+_0xee2f9a)[_0x117046(0x11e)+_0x117046(0x123)][_0x117046(0x116)](_0x117046(0x131)+'e'),_0xee2f9a===0x1?(document[_0x117046(0x15a)+_0x117046(0x146)+_0x117046(0x11f)](_0x117046(0x108)+'r1')[_0x117046(0x103)][_0x117046(0x10a)+'ay']='',document[_0x117046(0x15a)+_0x117046(0x146)+_0x117046(0x11f)]('heade'+'rSlim')[_0x117046(0x103)][_0x117046(0x10a)+'ay']=_0x117046(0x14f),document[_0x117046(0x15a)+_0x117046(0x146)+_0x117046(0x11f)]('pf1')[_0x117046(0x103)][_0x117046(0x114)]=pm[_0xee2f9a]+'%',document['getEl'+_0x117046(0x146)+_0x117046(0x11f)](_0x117046(0x167))[_0x117046(0x129)+_0x117046(0x139)+'t']=lm[_0xee2f9a]):(document[_0x117046(0x15a)+_0x117046(0x146)+_0x117046(0x11f)](_0x117046(0x108)+'r1')[_0x117046(0x103)]['displ'+'ay']=_0x117046(0x14f),document[_0x117046(0x15a)+'ement'+_0x117046(0x11f)]('heade'+_0x117046(0x11b))['style'][_0x117046(0x10a)+'ay']='',document[_0x117046(0x15a)+'ement'+_0x117046(0x11f)](_0x117046(0x148)+'m')['style'][_0x117046(0x114)]=pm[_0xee2f9a]+'%',document['getEl'+_0x117046(0x146)+'ById'](_0x117046(0x124)+'m')[_0x117046(0x129)+_0x117046(0x139)+'t']=lm[_0xee2f9a]),window[_0x117046(0x125)+_0x117046(0x111)]({'top':0x0,'behavior':'smoot'+'h'});}function sel(_0x5970ef,_0x4cfa26){const _0xa3c7a9=a0_0x257f77;document[_0xa3c7a9(0x128)+_0xa3c7a9(0x140)+_0xa3c7a9(0x161)+'l']('#'+_0x5970ef+(_0xa3c7a9(0x106)+'-btn'))[_0xa3c7a9(0x133)+'ch'](_0x1438de=>_0x1438de[_0xa3c7a9(0x11e)+_0xa3c7a9(0x123)]['remov'+'e'](_0xa3c7a9(0x12f)+_0xa3c7a9(0x15e))),_0x4cfa26[_0xa3c7a9(0x11e)+'List'][_0xa3c7a9(0x116)](_0xa3c7a9(0x12f)+_0xa3c7a9(0x15e));}const dist={'processos':0x1,'financeiro':0x1,'equipe':0x1,'diretoria':0x1},MAX_ITEM=0x4,TOTAL_TARGET=0xa;function updateDist(){const _0x479d55=a0_0x257f77,_0x15d38b=Object['value'+'s'](dist)[_0x479d55(0x142)+'e']((_0x2e099d,_0x15ccc2)=>_0x2e099d+_0x15ccc2,0x0),_0x4ef4ef=document['getEl'+_0x479d55(0x146)+'ById'](_0x479d55(0x127)+_0x479d55(0x170));_0x4ef4ef[_0x479d55(0x129)+'onten'+'t']=_0x15d38b,_0x4ef4ef[_0x479d55(0x11e)+'Name']=_0x479d55(0x164)+'total'+_0x479d55(0x13c)+(_0x15d38b>TOTAL_TARGET?_0x479d55(0x159):_0x15d38b===TOTAL_TARGET?_0x479d55(0x168)+'t':''),document[_0x479d55(0x15a)+_0x479d55(0x146)+_0x479d55(0x11f)](_0x479d55(0x11d)+_0x479d55(0x174))[_0x479d55(0x126)+_0x479d55(0x11c)]=_0x15d38b!==TOTAL_TARGET,[_0x479d55(0x12d)+_0x479d55(0x173),_0x479d55(0x172)+'ceiro',_0x479d55(0x10c)+'e',_0x479d55(0x158)+_0x479d55(0x144)]['forEa'+'ch'](_0x483fbb=>{const _0x16b718=_0x479d55;document[_0x16b718(0x15a)+_0x16b718(0x146)+_0x16b718(0x11f)](_0x16b718(0x15c)+_0x483fbb)[_0x16b718(0x129)+_0x16b718(0x139)+'t']=dist[_0x483fbb];});}function adjustDist(_0x5c37d7,_0x4451f7){const _0x3dc305=a0_0x257f77,_0x389651=Object[_0x3dc305(0x136)+'s'](dist)['reduc'+'e']((_0x23b8b7,_0x58a595)=>_0x23b8b7+_0x58a595,0x0),_0x7228d9=dist[_0x5c37d7]+_0x4451f7;if(_0x7228d9<0x1||_0x7228d9>MAX_ITEM)return;if(_0x4451f7>0x0&&_0x389651>=TOTAL_TARGET)return;dist[_0x5c37d7]=_0x7228d9,updateDist();}async function enviar(){const _0x21500c=a0_0x257f77,_0x3b9644=document['getEl'+'ement'+_0x21500c(0x11f)]('btnEn'+'viar'),_0x586a2f=document[_0x21500c(0x15a)+'ement'+'ById'](_0x21500c(0x155)+_0x21500c(0x16b)),_0x5840b1=document['getEl'+_0x21500c(0x146)+_0x21500c(0x11f)](_0x21500c(0x14c))['value'][_0x21500c(0x166)](),_0x2cd7c6=document[_0x21500c(0x15a)+_0x21500c(0x146)+_0x21500c(0x11f)](_0x21500c(0x110))['value'][_0x21500c(0x166)](),_0x541a0a=document[_0x21500c(0x128)+_0x21500c(0x140)+'tor']('#opts'+_0x21500c(0x135)+_0x21500c(0x12e)+_0x21500c(0x141)+_0x21500c(0x16c)),_0x1af1a3=_0x541a0a?_0x541a0a[_0x21500c(0x12c)+'et']['val']:'',_0x5c181c=Object[_0x21500c(0x153)+'es'](dist)['sort']((_0x29afe7,_0x4fd01c)=>_0x4fd01c[0x1]-_0x29afe7[0x1])[0x0][0x0],_0x31b6d6={'processos':'Proce'+_0x21500c(0x173),'financeiro':_0x21500c(0x145)+_0x21500c(0x104),'equipe':_0x21500c(0x10e)+'e','diretoria':_0x21500c(0x11a)+'oria'}[_0x5c181c],_0x5c2bf4=document[_0x21500c(0x15a)+_0x21500c(0x146)+_0x21500c(0x11f)](_0x21500c(0x118)+_0x21500c(0x156)+'va')['value'][_0x21500c(0x166)](),_0x407faa={'timestamp':new Date()[_0x21500c(0x152)+_0x21500c(0x15d)+_0x21500c(0x165)](_0x21500c(0x12a)),'nome':_0x5840b1,'email':_0x2cd7c6,'p1_lideranca':_0x1af1a3,'p2_processos':dist[_0x21500c(0x12d)+_0x21500c(0x173)],'p2_financeiro':dist[_0x21500c(0x172)+_0x21500c(0x104)],'p2_equipe':dist[_0x21500c(0x10c)+'e'],'p2_diretoria':dist[_0x21500c(0x158)+_0x21500c(0x144)],'p2_foco':_0x31b6d6,'p3_dissertativa':_0x5c2bf4,'p3_nota':'','nota_final':''};_0x3b9644[_0x21500c(0x126)+_0x21500c(0x11c)]=!![],_0x586a2f['textC'+_0x21500c(0x139)+'t']=_0x21500c(0x150)+_0x21500c(0x169)+_0x21500c(0x14b)+'espos'+'tas…';if(!SCRIPT_URL||SCRIPT_URL==='SUA_U'+_0x21500c(0x117)+'UI'){setTimeout(()=>goTo(0x5),0x320);return;}try{await fetch(SCRIPT_URL,{'method':_0x21500c(0x16a),'mode':_0x21500c(0x138)+'rs','headers':{'Content-Type':_0x21500c(0x10b)+_0x21500c(0x13e)+_0x21500c(0x13a)+'n'},'body':JSON[_0x21500c(0x16d)+'gify'](_0x407faa)}),goTo(0x5);}catch(_0x52d40c){_0x586a2f['textC'+_0x21500c(0x139)+'t']=_0x21500c(0x132)+_0x21500c(0x10f)+_0x21500c(0x113)+'\x20Tent'+_0x21500c(0x112)+_0x21500c(0x160)+'e.',_0x3b9644['disab'+_0x21500c(0x11c)]=![];}}</script>
+</body>
+</html>
